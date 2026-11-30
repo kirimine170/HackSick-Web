@@ -7,6 +7,9 @@ export const site = {
   locale: "ja_JP",
 } as const;
 
+export const defaultImage = "/og.png";
+export const previewBuild = import.meta.env.CF_PAGES_BRANCH === "preview";
+
 export const links = {
   shop: "https://shop.hacksick.com/",
   connpass: "https://hacksick.connpass.com/",
