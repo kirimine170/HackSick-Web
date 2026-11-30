@@ -6,5 +6,5 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   redirects: { "/creators/shizuku-kirimine/": "/creators/kirimine-shizuku/" },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (url) => !new URL(url).pathname.startsWith("/go/") })],
 });

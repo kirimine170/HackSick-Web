@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { extname, join, relative, resolve } from "node:path";
+import { extname, join, relative, resolve, sep } from "node:path";
 
 const root = resolve("dist");
 
@@ -44,6 +44,8 @@ for (const file of htmlFiles) {
 
   // Astro's generated redirect documents intentionally contain no site footer．
   if (/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) continue;
+
+  if (/^go\/[^/]+\/index\.html$/.test(relative(root, file).split(sep).join("/"))) continue;
 
   if (!html.includes('href="/contact/">Contact</a>')) {
     failures.push(`${relative(root, file)}：FooterのContact導線がありません．`);
