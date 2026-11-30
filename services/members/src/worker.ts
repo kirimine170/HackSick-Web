@@ -20,7 +20,7 @@ import { issueShopCoupon, locationFor, quoteShopOrder, saveShopProduct, saveShop
 import { essenStaff, fulfillmentOrders, saveDispatch, saveFulfillmentStaff } from "./fulfillment.ts";
 import { shopProductMedia } from "./product-media.ts";
 import { adminPanel } from "./admin-panel.ts";
-import { productNotFound, storefrontMetadata } from "./storefront-meta.ts";
+import { productNotFound, socialMetadata } from "./storefront-meta.ts";
 import { coffeeShop, trialPricing, prepareCoffeeEnrollment, getCoffeeEnrollment, visibleCoffeeEnrollment, payCoffeeEnrollment, updateCoffeeCard, cancelCoffeeEnrollment, reconcileCoffeeEnrollment, sweepCoffeeEnrollments, billCoffeeSubscriptions, deliverCoffeeNotices, coffeeCapability, type CoffeeEnrollment } from "./coffee-recurring.ts";
 import { COFFEE_SUBSCRIPTIONS, previewCoffeeSubscription } from "./coffee-subscriptions.ts";
 
@@ -143,8 +143,8 @@ export function createWorker(deliverOTP?: DeliverOTP, gatewayFactory: (env: Env)
     }
     if (!url.pathname.startsWith("/api/")) {
       if (url.pathname === "/shipping.html" || url.pathname === "/shipping.js") return json({ error: "ページが見つかりません．" }, 404);
-      if (["/operations", "/shop"].includes(url.pathname)) {
-        return storefront ? json({ error: "ページが見つかりません．" }, 404) : env.ASSETS.fetch(new Request(new URL("/", url), request));
+      if (storefront && ["/operations", "/shop"].includes(url.pathname)) {
+        return json({ error: "ページが見つかりません．" }, 404);
       }
       const productPath = url.pathname.match(/^\/products\/([A-Z0-9_-]{1,64})$/);
       if (productPath) {
@@ -156,11 +156,11 @@ export function createWorker(deliverOTP?: DeliverOTP, gatewayFactory: (env: Env)
           if (!(await shopProducts(env, userId)).some(product => product.sku === sku)) return productNotFound(storefront);
         }
       }
-      if (productPath || ["/cart", "/checkout", "/orders", "/coffee", "/login"].includes(url.pathname)) {
+      if (productPath || ["/cart", "/checkout", "/orders", "/coffee", "/login", "/operations", "/shop"].includes(url.pathname)) {
         const page = await env.ASSETS.fetch(new Request(new URL("/", url), request));
-        return storefront ? storefrontMetadata(page, url) : page;
+        return socialMetadata(page, url, storefront);
       }
-      if (storefront && url.pathname === "/") return storefrontMetadata(await env.ASSETS.fetch(request), url);
+      if (url.pathname === "/") return socialMetadata(await env.ASSETS.fetch(request), url, storefront);
       return env.ASSETS.fetch(request);
     }
     if (storefront && !/^\/api\/(?:me$|storefront$|auth\/|shop(?:\/|$)|coffee(?:\/|$))/.test(url.pathname)) {
