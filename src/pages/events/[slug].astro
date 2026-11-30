@@ -4,6 +4,7 @@ import ProjectCard from "../../components/ProjectCard.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import TagList from "../../components/TagList.astro";
 import { eventFormatLabels, formatDateTime, statusLabels } from "../../data/site";
+import { eventMeta } from "../../data/event-meta";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
@@ -17,7 +18,7 @@ const { Content } = await render(event);
 const project = event.data.project ? (await getCollection("projects")).find((item) => item.id === event.data.project) : undefined;
 ---
 
-<BaseLayout title={`${event.data.title}｜Events｜HackSick`} description={event.data.description} image={event.data.thumbnail}>
+<BaseLayout {...eventMeta(event)}>
   <article class="detail-page event-detail">
     <header class="detail-hero section-shell">
       <p class="eyebrow"><span>EVENT</span>{statusLabels[event.data.status]}</p>
