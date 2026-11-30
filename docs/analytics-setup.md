@@ -73,3 +73,11 @@ Search Consoleに本番ドメインを登録し，所有権を確認する．既
 5. 標準レポートへの処理を待って，週次でページ別閲覧，流入元，外部クリックをCSVで保存する．管理画面のレイアウトや処理時間はアカウント・設定によって異なる．
 
 [Cloudflare Web Analyticsのディメンション](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/)は，既存のCloudflare配信における補助確認に使える．上記の外部クリック分析をCloudflareのページ表示数だけで代用しない．
+
+## 7．告知用の短いリンクを使う
+
+告知には `/go/<slug>/` のURLを使う．たとえば，LT#11のX告知には `https://hacksick.com/go/lt11-x/` を載せる．短いリンクはHTMLを表示してから，UTM付きのリンク先へ移動する．
+
+週次の確認では，Cloudflare Web AnalyticsのPathで `/go/` から始まるページを絞り込み，告知リンクごとの表示回数を見る．
+
+新しいリンクを追加するには，`src/data/short-links.ts` に重複しないslug，リンク先，UTMの3項目を追加する．`npm run build` で再ビルドし，`npm run preview` で末尾にスラッシュのあるURLがHTTP 200のHTMLを返すこと，`noindex, nofollow` とUTM付きのリンクがあることを確認する．生成された `dist/sitemap-*.xml` にそのURLが載っていないことも確認する．

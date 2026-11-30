@@ -5,7 +5,7 @@ import sharp from "sharp";
 
 const root = resolve("dist");
 const paths = ["news/anokoto-no-kankeisei-ni-tsuite", "works/anokoto-no-kankeisei-ni-tsuite", "creators/matsumi-koen"];
-const purchaseUrl = "https://hacksick.square.site/product/-/B7WPK6VNARQJTYCLQ2TRMCYJ";
+const purchaseUrl = "https://shop.hacksick.com/products/HS-BOOK-ANOKOTO-A5";
 const preview = process.argv.includes("--preview");
 const production = process.argv.includes("--production");
 assert.ok(!(preview && production), "Choose one deployment environment");
@@ -17,7 +17,7 @@ for (const path of paths) {
   assert.ok(section, `${path}: shared book information is missing`);
   for (const text of ["A5", "1,500円", "タコシェ", "コミティア"]) assert.ok(section.includes(text), `${path}: ${text}`);
   assert.ok(section.includes('scope="row"'), `${path}: row headings are missing`);
-  assert.ok(section.includes(`href="${purchaseUrl}"`) && section.includes("HackSickショップで購入する"), `${path}: Square purchase button is missing`);
+  assert.ok(section.includes(`href="${purchaseUrl}"`) && section.includes("HackSickショップで購入する"), `${path}: HackSick Shop purchase button is missing`);
   const links = [...html.matchAll(/href="([^"]+)"/g)].map(match => new URL(match[1].replaceAll("&amp;", "&"), "https://hacksick.com"));
   for (const category of ["press", "distribution"]) assert.ok(links.some(url => url.pathname === "/contact/" && url.searchParams.get("category") === category), `${path}: ${category} route`);
   assert.ok(links.some(url => url.href === "https://x.com/amzkoenn2"), `${path}: author X link`);
