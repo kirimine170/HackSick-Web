@@ -5,6 +5,7 @@ import EventCard from "../../components/EventCard.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import { links } from "../../data/site";
+import { eventsMeta } from "../../data/event-meta";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const events = (await getCollection("events")).sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());
@@ -12,7 +13,7 @@ const upcoming = events.filter((event) => event.data.status === "upcoming" || ev
 const finished = events.filter((event) => event.data.status === "finished");
 ---
 
-<BaseLayout title="Events｜HackSick" description="今後どこでHackSickへ参加できるかと、終了したEventの記録を掲載します。">
+<BaseLayout {...eventsMeta}>
   <PageHero index="05" eyebrow="EVENTS" title="イベント開催予定" lead="LTだけでなく、Meetup、Hackathon、Workshop、Exhibitionなど、これから参加できる機会を掲載します。" />
   <section class="listing-section section-shell">
     <SectionHeading eyebrow="UPCOMING" title="これからのEvent。" />

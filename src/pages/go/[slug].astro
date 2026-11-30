@@ -1,13 +1,29 @@
 ---
 import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import SocialMeta from "../../components/SocialMeta.astro";
+import { eventMeta, eventsMeta } from "../../data/event-meta";
 import { shortLinks, withUtm } from "../../data/short-links";
+import { site } from "../../data/site";
 
-export const getStaticPaths = (() => shortLinks.map((link) => ({
-  params: { slug: link.slug },
-  props: { destination: withUtm(link) },
-}))) satisfies GetStaticPaths;
+export const getStaticPaths = (async () => {
+  const events = await getCollection("events");
 
-const { destination } = Astro.props;
+  return shortLinks.map((link) => {
+    const destination = withUtm(link);
+    const url = new URL(destination, site.url);
+    const params = { slug: link.slug };
+    if (url.origin !== site.url) return { params, props: { destination } };
+
+    const path = url.pathname.replace(/\/$/, "");
+    const event = events.find(({ id }) => path === `/events/${id}`);
+    const metadata = path === "/events" ? eventsMeta : event && eventMeta(event);
+
+    return { params, props: { destination, metadata } };
+  });
+}) satisfies GetStaticPaths;
+
+const { destination, metadata } = Astro.props;
 ---
 
 <!doctype html>
@@ -16,7 +32,7 @@ const { destination } = Astro.props;
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>リンクのご案内 | HackSick</title>
+    <SocialMeta {...metadata} />
   </head>
   <body>
     <main>
