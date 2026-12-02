@@ -1239,6 +1239,25 @@ a {
   margin: 0;
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.2rem;
+  align-items: center;
+}
+
+.footer-legal a {
+  color: #9f9fa7;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+  color: var(--white);
+  text-decoration: underline;
+}
+
 .not-found {
   display: grid;
   min-height: calc(100svh - 4.9rem);
