@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+---
+<BaseLayout title="Karte Desktopにおける個人情報の取扱い｜HackSick" description="デスクトップ版KarteのGoogleログインと，決定ログのGoogle Drive同期で扱う情報の利用目的と取扱いをご案内します．">
+  <PageHero index="KARTE" eyebrow="DESKTOP POLICY" title="Karte Desktopにおける個人情報の取扱い" titleLines={["Karte Desktopにおける", "個人情報の取扱い"]} lead="デスクトップ版Karteの，Googleログインと決定ログのDrive同期についてご案内します．" />
+  <div class="section-shell prose detail-body">
+    <p>運営者はHackSickです．本方針の施行日は2026年12月2日です．お問い合わせフォームでお預かりする情報については，<a href="/privacy/">お問い合わせにおける個人情報の取扱い</a>をご覧ください．</p>
+
+    <h2>対象</h2>
+    <p>この方針は，HackSickが配布するデスクトップアプリ「Karte Desktop」のうち，Googleアカウントでのログインと，決定ログのGoogle Drive同期に関する取扱いを説明します．ブラウザ版のKarte（karte.hacksick.com）とは別の製品です．デスクトップアプリから，karte.hacksick.comへこの機能のデータを送ることはありません．</p>
+
+    <h2>取得する情報と利用目的</h2>
+    <p>利用者が「Googleでログイン」を選んだとき，Karte DesktopはGoogleのOAuthを使って認証します．戻り先は，同じ端末上の <code>http://127.0.0.1</code>（ループバック）です．ポート番号は，ログインを始めるたびに変わります．</p>
+    <p>このときアプリが求めるアクセス範囲は，次の通りです．</p>
+    <ul>
+      <li><code>openid</code> および <code>email</code>（ログインしたアカウントの識別子とメールアドレスの確認）</li>
+      <li><code>https://www.googleapis.com/auth/drive.appdata</code>（そのアプリ専用のDriveアプリケーションデータ領域の読み書き）</li>
+    </ul>
+    <p>メールアドレスとアカウント識別子は，画面にログイン中のアカウントを表示するため，および，ワークスペースの同期先を同じGoogleアカウントに結びつけるために使います．</p>
+    <p>同期を有効にすると，そのワークスペースにある採用済みの決定と，決定ログの設定を，利用者本人のGoogle Driveのアプリケーションデータ領域（appDataFolder）へ保存し，同じGoogleアカウントと同じ同期IDを設定した端末のあいだで同期します．通常のDriveのファイル一覧には表示されない領域です．同期する内容には，利用者が記録した本文や，出典のURLなどの付随情報が含まれます．</p>
+    <p>これらの情報は，利用者が自分の端末で決定ログを同期するためにだけ使います．</p>
+
+    <h2>送信先と共有</h2>
+    <p>GoogleログインとDrive同期のために必要な範囲で，Googleの認証・プロフィール確認・Drive APIへ情報が送られます．HackSickのサーバーが，この機能の決定ログ，Googleのログイン情報，またはアカウント情報を受け取ることはありません．</p>
+    <p>Karte Desktopの利用状況を送る仕組みや，更新の有無を自動で問い合わせる仕組みは，含まれていません．</p>
+    <p>この機能以外で，アプリが外部へ接続する場合があります．利用者がウェブページの取り込みを指示したときは，指定したアドレスのページ（必要に応じて画像）を取得します．文書のプレビューや書き出しでは，表示のために jsDelivr 上の Mermaid および KaTeX を読み込むことがあります．スライド用のHTMLを書き出す場合は，Google Fontsを参照することがあります．</p>
+
+    <h2>端末内の保管と削除</h2>
+    <p>OAuthのクライアント設定と，ログイン後のトークン（アクセストークン，更新トークン，アカウント識別子，メールアドレス）は，macOSではKeychain，Windowsでは資格情報マネージャーに保存します．平文の設定ファイルには書きません．Linuxでは，この保管場所を使えません．</p>
+    <p>アプリでログアウトすると，端末に保存したログイン用のトークンを削除します．Google側のアクセス許可そのものは，ログアウトだけでは解除されません．許可を取り消すときは，Googleアカウントの<a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">第三者のアクセス権</a>のページから行えます．</p>
+    <p>同期の競合が起きた場合（たとえば，複数の端末がオフラインのあいだに同じ記録を別々に変えた場合），各端末には自分の版が残り，相手側の版もその端末内に保存します．一方の版を自動で捨てることはありません．</p>
+
+    <h2>Google API Services User Data Policy</h2>
+    <p>Karte Desktop's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p>Google APIから得た情報を，広告に使ったり，売却したり，この機能の提供以外の目的で第三者へ渡したりすることはありません．</p>
+
+    <h2>お問い合わせ窓口</h2>
+    <p>HackSick：<a href="mailto:shizuku.kirimine@hacksick.com">shizuku.kirimine@hacksick.com</a></p>
+  </div>
+</BaseLayout>
