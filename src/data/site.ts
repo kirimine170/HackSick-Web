@@ -45,6 +45,15 @@ export const contact = {
   emailHref: `mailto:${contactEmail}`,
 } as const;
 
+export const karte = {
+  name: "Karte",
+  email: "info@hacksick.com",
+  emailHref: "mailto:info@hacksick.com",
+  effectiveDate: "2026年12月9日",
+  googleUserDataPolicy: "https://developers.google.com/terms/api-services-user-data-policy",
+  googlePermissions: "https://myaccount.google.com/permissions",
+} as const;
+
 export const organization = {
   name: "HackSick",
   representative: "霧峰 雫",
