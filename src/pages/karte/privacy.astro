@@ -1,41 +1,133 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import KartePages from "../../components/KartePages.astro";
+import { karte, organization } from "../../data/site";
 ---
-<BaseLayout title="Karte Desktopにおける個人情報の取扱い｜HackSick" description="デスクトップ版KarteのGoogleログインと，決定ログのGoogle Drive同期で扱う情報の利用目的と取扱いをご案内します．">
-  <PageHero index="KARTE" eyebrow="DESKTOP POLICY" title="Karte Desktopにおける個人情報の取扱い" titleLines={["Karte Desktopにおける", "個人情報の取扱い"]} lead="デスクトップ版Karteの，Googleログインと決定ログのDrive同期についてご案内します．" />
+<BaseLayout title="Karteのプライバシーポリシー｜HackSick" description="Karteが，Googleアカウントの情報とGoogle Driveの文書を含め，どの情報を取得し，どう使い，保管し，削除するかをご案内します．">
+  <PageHero index="KARTE" eyebrow="PRIVACY POLICY" title="Karteのプライバシーポリシー" titleLines={["Karteの", "プライバシーポリシー"]} lead="Karteが扱う情報と，その使い道，保管，削除の方法をご案内します．" />
   <div class="section-shell prose detail-body">
-    <p>運営者はHackSickです．本方針の施行日は2026年12月2日です．お問い合わせフォームでお預かりする情報については，<a href="/privacy/">お問い合わせにおける個人情報の取扱い</a>をご覧ください．</p>
+    <KartePages current="privacy" />
+
+    <p>Karteの提供者は，{organization.name}（代表 {organization.representative}）です．本ポリシーの施行日は{karte.effectiveDate}です．お問い合わせフォームでお預かりする情報については，<a href="/privacy/">お問い合わせにおける個人情報の取扱い</a>をご覧ください．</p>
 
     <h2>対象</h2>
-    <p>この方針は，HackSickが配布するデスクトップアプリ「Karte Desktop」のうち，Googleアカウントでのログインと，決定ログのGoogle Drive同期に関する取扱いを説明します．ブラウザ版のKarte（karte.hacksick.com）とは別の製品です．デスクトップアプリから，karte.hacksick.comへこの機能のデータを送ることはありません．</p>
-
-    <h2>取得する情報と利用目的</h2>
-    <p>利用者が「Googleでログイン」を選んだとき，Karte DesktopはGoogleのOAuthを使って認証します．戻り先は，同じ端末上の <code>http://127.0.0.1</code>（ループバック）です．ポート番号は，ログインを始めるたびに変わります．</p>
-    <p>このときアプリが求めるアクセス範囲は，次の通りです．</p>
+    <p>このポリシーは，Karteの次の3つに共通して適用されます．</p>
     <ul>
-      <li><code>openid</code> および <code>email</code>（ログインしたアカウントの識別子とメールアドレスの確認）</li>
-      <li><code>https://www.googleapis.com/auth/drive.appdata</code>（そのアプリ専用のDriveアプリケーションデータ領域の読み書き）</li>
+      <li><strong>Karte Desktop</strong>：Macなどで動くアプリです．</li>
+      <li><strong>ブラウザ版</strong>：チーム専用のアドレス（例：<code>karte.hacksick.com</code>）で，文書の検索，閲覧，印刷ができます．</li>
+      <li><strong>AIからの接続（MCP）</strong>：ChatGPTなどのAIサービスから，チームの文書を検索し，読み，許された場合は書き込みます．</li>
     </ul>
-    <p>メールアドレスとアカウント識別子は，画面にログイン中のアカウントを表示するため，および，ワークスペースの同期先を同じGoogleアカウントに結びつけるために使います．</p>
-    <p>同期を有効にすると，そのワークスペースにある採用済みの決定と，決定ログの設定を，利用者本人のGoogle Driveのアプリケーションデータ領域（appDataFolder）へ保存し，同じGoogleアカウントと同じ同期IDを設定した端末のあいだで同期します．通常のDriveのファイル一覧には表示されない領域です．同期する内容には，利用者が記録した本文や，出典のURLなどの付随情報が含まれます．</p>
-    <p>これらの情報は，利用者が自分の端末で決定ログを同期するためにだけ使います．</p>
+    <p>ブラウザ版とAIからの接続は，チームごとに用意した専用の環境で動きます．Karte Desktopは，端末とGoogleのあいだで直接やりとりし，HackSickのサーバーを通りません．</p>
 
-    <h2>送信先と共有</h2>
-    <p>GoogleログインとDrive同期のために必要な範囲で，Googleの認証・プロフィール確認・Drive APIへ情報が送られます．HackSickのサーバーが，この機能の決定ログ，Googleのログイン情報，またはアカウント情報を受け取ることはありません．</p>
-    <p>Karte Desktopの利用状況を送る仕組みや，更新の有無を自動で問い合わせる仕組みは，含まれていません．</p>
-    <p>この機能以外で，アプリが外部へ接続する場合があります．利用者がウェブページの取り込みを指示したときは，指定したアドレスのページ（必要に応じて画像）を取得します．文書のプレビューや書き出しでは，表示のために jsDelivr 上の Mermaid および KaTeX を読み込むことがあります．スライド用のHTMLを書き出す場合は，Google Fontsを参照することがあります．</p>
+    <h2>取得する情報</h2>
+    <h3>Googleアカウントの情報</h3>
+    <p>「Googleでログイン」を選ぶと，GoogleのOAuthで認証します．Karteが取得するのは，アカウントの識別子（Karte Desktopのみ）と，Googleが確認したメールアドレスです．ブラウザ版とAIからの接続では，Googleが確認した組織のドメインも，招待された人かどうかの判定に使います．ブラウザ版とAIからの接続のログインでは，Googleの標準の要求として <code>profile</code> も含まれますが，名前や写真は保存せず，使いません．Googleのパスワードを受け取ることはありません．</p>
 
-    <h2>端末内の保管と削除</h2>
-    <p>OAuthのクライアント設定と，ログイン後のトークン（アクセストークン，更新トークン，アカウント識別子，メールアドレス）は，macOSではKeychain，Windowsでは資格情報マネージャーに保存します．平文の設定ファイルには書きません．Linuxでは，この保管場所を使えません．</p>
-    <p>アプリでログアウトすると，端末に保存したログイン用のトークンを削除します．Google側のアクセス許可そのものは，ログアウトだけでは解除されません．許可を取り消すときは，Googleアカウントの<a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">第三者のアクセス権</a>のページから行えます．</p>
-    <p>同期の競合が起きた場合（たとえば，複数の端末がオフラインのあいだに同じ記録を別々に変えた場合），各端末には自分の版が残り，相手側の版もその端末内に保存します．一方の版を自動で捨てることはありません．</p>
+    <h3>Karteが求めるGoogleの権限</h3>
+    <table class="legal-table">
+      <thead>
+        <tr><th scope="col">権限</th><th scope="col">使うところと目的</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>openid</code>，<code>email</code></th><td>すべてのログイン．アカウントを見分け，メールアドレスを確かめます．</td></tr>
+        <tr><th scope="row"><code>profile</code></th><td>ブラウザ版とAIからの接続のログイン．メールアドレス以外は使いません．</td></tr>
+        <tr><th scope="row"><code>https://www.googleapis.com/auth/drive.appdata</code></th><td>Karte Desktop．そのアプリ専用の，Driveの見えない領域（アプリケーションデータ）に，決定ログと設定を保存して同期します．</td></tr>
+        <tr><th scope="row"><code>https://www.googleapis.com/auth/drive</code></th><td>Karte Desktopの共有フォルダの同期，およびブラウザ版とAIからの接続が使う，チームのDriveのフォルダの読み取りと書き込み．チームが指定したフォルダの中の文書だけを処理します．</td></tr>
+      </tbody>
+    </table>
+    <p>共有フォルダの同期をしないかぎり，Karte Desktopは <code>drive</code> の権限を求めません．</p>
+
+    <h3>Google Driveの文書</h3>
+    <p>チームが指定したDriveのフォルダにあるMarkdown文書の本文と，題名，公開範囲，タグ，更新日時などの情報を扱います．Karte Desktopが指定されたフォルダから同期するときは，Googleドキュメントなどの形式のファイルを対象から外します．</p>
+
+    <h3>チーム専用の環境に保存する情報</h3>
+    <p>ブラウザ版とAIからの接続では，HackSickが管理するCloudflareのチーム専用の環境（WorkersとD1データベース）に，次の情報を保存します．</p>
+    <table class="legal-table">
+      <thead>
+        <tr><th scope="col">情報</th><th scope="col">内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">文書の写し</th><td>Driveの対象フォルダにある文書の本文，題名，公開範囲，タグ，更新日時，Drive上のファイルIDと場所．検索のために本文の写しも持ちます．</td></tr>
+        <tr><th scope="row">変更履歴</th><td>AIの接続から書き込んだり直したりした文書について，各版の全文，変更の理由，書いた人のメンバーID，日時．文書ごとに新しい50版までを残します．</td></tr>
+        <tr><th scope="row">許可の記録</th><td>招待した人のメールアドレス，AIサービスが接続したときの記録（メールアドレス，接続したサービスのクライアントID，戻り先のアドレス，有効期限），アクセス用の符号のハッシュ値，書き込みを許した人の名簿．符号そのものは保存せず，ハッシュ値だけを保存します．</td></tr>
+        <tr><th scope="row">Driveへの接続情報</th><td>Driveを読むための認証情報（サービスアカウントの鍵，または更新トークン）は，Workerのシークレットとして保管します．そこから得た有効期限の短いアクセストークンは，D1に一時的に置きます．</td></tr>
+        <tr><th scope="row">同期の状態</th><td>最後に同期した時刻，成功か失敗か，失敗の種類，読み込めなかったファイルの記録．</td></tr>
+        <tr><th scope="row">利用の記録</th><td>検索，閲覧，書き込みをした日時，操作の種類，結果，件数，操作した人（ブラウザ版とAIの接続ではメールアドレス，botでは名前），書き込みでは対象の場所と本文のハッシュ値とメンバーID．検索した言葉と文書の本文は，この記録に含めません．</td></tr>
+      </tbody>
+    </table>
+
+    <h3>ブラウザに残る情報</h3>
+    <p>ブラウザ版は，ログイン状態を保つために，署名したCookieを使います．ログイン状態は8時間で切れます．ログインの途中で使う一時的なCookieは10分で切れます．配色の選択は，1年間のCookieに保存します．これらはKarteの動作に必要なものだけで，広告や行動の追跡には使いません．</p>
+
+    <h3>通信の記録</h3>
+    <p>ブラウザ版とAIからの接続は，Cloudflareの上で動きます．Cloudflareは，配信と安全のために，IPアドレスなどの通信の情報を処理します．HackSickが，Karteに独自のアクセス解析やトラッキングを入れることはありません．</p>
+
+    <h2>利用目的</h2>
+    <p>取得した情報は，次の目的にだけ使います．</p>
+    <ul>
+      <li>ログインしたアカウントを表示し，招待された人かどうかを判定する．</li>
+      <li>チームの文書を同期し，検索，閲覧，印刷，AIからの読み書きができるようにする．</li>
+      <li>文書の変更の履歴を残し，誤りがあったときに戻せるようにする．</li>
+      <li>不具合や不正な利用を調べ，安全を守る．</li>
+      <li>お問い合わせや削除のご依頼に応じる．</li>
+    </ul>
 
     <h2>Google API Services User Data Policy</h2>
-    <p>Karte Desktop's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-    <p>Google APIから得た情報を，広告に使ったり，売却したり，この機能の提供以外の目的で第三者へ渡したりすることはありません．</p>
+    <p>Karte's use and transfer to any other app of information received from Google APIs will adhere to the <a href={karte.googleUserDataPolicy} target="_blank" rel="noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p>Googleのアカウントの情報とGoogle Driveの文書（以下「Googleのユーザーデータ」）について，次の通り扱います．</p>
+    <ul>
+      <li>Karteの画面や機能として利用者に示している，文書の同期，検索，閲覧，印刷，AIからの読み書きを提供するためだけに使います．</li>
+      <li>広告に使いません．データブローカーや情報の再販売業者などに，渡したり売ったりしません．信用の判断や貸付の判断にも使いません．</li>
+      <li>HackSickが，AIや機械学習のモデルを作ったり学習させたりするために使うことはありません．</li>
+      <li>第三者へ渡すのは，利用者が自分で操作した機能を提供するために必要なとき（利用者が接続したAIサービスへ，読み取った文書を渡す場合など），安全を守るために必要なとき，法令に基づくとき，または，合併や事業の譲渡などの場合に利用者の明示の同意を事前に得たときに限ります．</li>
+      <li>運営者が文書の内容を人の目で読むのは，利用者が特定の文書の確認を依頼したとき，不具合や不正の調査に必要なとき，法令に基づくとき，または，個人を特定できない形にまとめて内部の運営に使うときに限ります．</li>
+    </ul>
+
+    <h2>第三者への提供と委託先</h2>
+    <ul>
+      <li><strong>Google</strong>：ログインとDriveのために，Googleの認証とDriveのAPIへ情報を送ります．</li>
+      <li><strong>Cloudflare</strong>：ブラウザ版とAIからの接続の配信，Workersの実行，D1への保管を委託しています．このウェブサイトの配信にも使っています．</li>
+      <li><strong>利用者が接続したAIサービス</strong>：利用者が自分でKarteをAIサービス（ChatGPTなど）につなぎ，検索や読み取りを頼んだときは，その結果として文書の内容が，そのAIサービスの提供者に渡ります．渡した内容の扱いは，各提供者の規約とポリシーに従います．HackSickは，利用者が接続を許していないAIサービスへ，文書を渡しません．</li>
+    </ul>
+    <p>上の場合と，法令に基づく場合を除いて，個人情報を第三者へ提供しません．GoogleとCloudflareのサーバーは，日本国外にある場合があります．</p>
+
+    <h2>Karte Desktopでの扱い</h2>
+    <p>利用者が「Googleでログイン」を選ぶと，Karte Desktopは，同じ端末上の <code>http://127.0.0.1</code>（ループバック）を戻り先にしてGoogleのOAuthで認証します．ポート番号は，ログインのたびに変わります．</p>
+    <p>決定ログと設定は，利用者のGoogle Driveのアプリケーションデータ領域（appDataFolder）に保存し，同じGoogleアカウントと同じ同期IDを設定した端末のあいだで同期します．通常のDriveのファイル一覧には表示されない領域です．共有フォルダの同期を有効にすると，利用者が指定したDriveのフォルダと，端末のあいだで文書を同期します．同期した文書は，端末の中に保存します．</p>
+    <p>OAuthのクライアント設定と，ログイン後のトークン（アクセストークン，更新トークン，アカウント識別子，メールアドレス）は，macOSではKeychain，Windowsでは資格情報マネージャーに保存します．平文の設定ファイルには書きません．Linuxでは，この保管場所を使えません．</p>
+    <p>Karte DesktopからHackSickのサーバーへ，Googleのログイン情報，Driveの文書，利用状況，アカウント情報を送ることはありません．更新の有無を自動で問い合わせる仕組みもありません．</p>
+    <p>この機能以外で，アプリが外部へ接続する場合があります．利用者がウェブページの取り込みを指示したときは，指定したアドレスのページ（必要に応じて画像）を取得します．文書のプレビューや書き出しでは，表示のために jsDelivr 上の Mermaid および KaTeX を読み込むことがあります．スライド用のHTMLを書き出す場合は，Google Fontsを参照することがあります．</p>
+    <p>同期の競合が起きた場合（たとえば，複数の端末がオフラインのあいだに同じ記録を別々に変えた場合），各端末には自分の版が残り，相手側の版もその端末内に保存します．一方の版を自動で捨てることはありません．</p>
+
+    <h2>保管，期間，削除</h2>
+    <ul>
+      <li><strong>Driveの原本</strong>：利用者とチームのGoogle Driveにあります．HackSickは，原本を保管しません．消すときは，Driveで消してください．</li>
+      <li><strong>文書の写し</strong>：Driveで文書を消すか，同期の対象のフォルダの外へ移すと，次の同期で写しも消えます．</li>
+      <li><strong>変更の履歴</strong>：同期では消えません．文書ごとに新しい50版まで残り，それより古い版は，新しい版が増えるたびに消えます．削除をご依頼いただくと，運営が履歴の該当する行も消します．</li>
+      <li><strong>許可の記録</strong>：AIサービスの接続の有効期限は，アクセス用が1時間，更新用が30日です．利用者をチームから外すときは，運営がその人の許可の記録を消します．</li>
+      <li><strong>利用の記録</strong>：不具合や不正の調査のために，必要な期間保管します．この記録には，文書の本文と，検索した言葉は含まれません．</li>
+      <li><strong>Karte Desktopの端末内の情報</strong>：アプリでログアウトすると，端末に保存したログイン用のトークンを消します．同期した文書は端末に残ります．同期先を一覧から外しても，端末のファイルは残ります．</li>
+      <li><strong>Googleへの許可</strong>：ログアウトだけでは，Google側の許可は消えません．Googleアカウントの<a href={karte.googlePermissions} target="_blank" rel="noreferrer">第三者のアクセス権</a>のページから取り消してください．</li>
+    </ul>
+    <p>情報の開示，訂正，削除，利用の停止をご希望のときは，下の窓口へご連絡ください．ご連絡では，対象のチーム名とログインしているメールアドレス，起きた時刻と操作をお知らせください．アクセス用の符号や文書の本文は，添えないでください．ご本人であることを確かめてから，法令に従って対応します．</p>
+
+    <h2>安全のための取り組み</h2>
+    <ul>
+      <li>通信は，HTTPSで暗号化します．</li>
+      <li>チームごとに，Worker，データベース，Driveのフォルダを分け，他のチームの文書を開けないようにしています．</li>
+      <li>ブラウザ版とAIからの接続は，招待したメールアドレスの人だけが使えます．文書の公開範囲に応じて，読める範囲を制限します．</li>
+      <li>アクセス用の符号は，ハッシュ値だけを保存します．Driveの認証情報は，Workerのシークレットに保管します．</li>
+      <li>Karte Desktopのログイン情報は，OSの保管場所に置きます．</li>
+    </ul>
+
+    <h2>チームの文書にある個人情報</h2>
+    <p>チームの文書に，他の人の個人情報が含まれることがあります．その文書を書く人とチームが，内容に責任を持ちます．HackSickは，Karteを提供するために必要な範囲で，その文書を預かります．</p>
+
+    <h2>ポリシーの変更</h2>
+    <p>機能やGoogleのユーザーデータの扱いを変えるときは，このページを更新します．Googleのユーザーデータを，ここに書いていない目的に使うことはありません．重要な変更は，ご利用の方へお知らせし，必要な場合は，あらためて同意をいただきます．</p>
 
     <h2>お問い合わせ窓口</h2>
-    <p>HackSick：<a href="mailto:shizuku.kirimine@hacksick.com">shizuku.kirimine@hacksick.com</a></p>
+    <p>{organization.name}：<a href={karte.emailHref}>{karte.email}</a></p>
   </div>
 </BaseLayout>

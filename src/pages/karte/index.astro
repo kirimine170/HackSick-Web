@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import KartePages from "../../components/KartePages.astro";
+import { karte, organization } from "../../data/site";
+---
+<BaseLayout title="Karte｜チームの文書をGoogle Driveで残し，AIともつなぐ｜HackSick" description="Karteは，チームのGoogle Driveにある文書を，Macのアプリ，ブラウザ，AIから読み書きできるようにする文書基盤です．HackSickが提供しています．">
+  <PageHero index="KARTE" eyebrow="PRODUCT" title="Karte" titleLines={["Karte"]} lead="チームの文書をGoogle Driveに残し，Macのアプリ，ブラウザ，AIから読み書きできるようにする文書基盤です．" />
+  <div class="section-shell prose detail-body">
+    <KartePages current="home" />
+
+    <h2>Karteとは</h2>
+    <p>Karteは，チームが決めたことや日々の記録を，Google Drive上のMarkdown文書として残し，必要なときに探して読むための道具です．原本はいつもチームのGoogle Driveにあります．Karteはそれを同期し，検索できるようにして，人にもAIにも同じ文書を見せます．</p>
+    <p>HackSickが提供しています．現在は，知り合いに限って招待している無料のクローズドβです．</p>
+
+    <h2>できること</h2>
+    <div class="karte-points">
+      <article>
+        <p>01 / MAC APP</p>
+        <h3>Macのアプリ（Karte Desktop）</h3>
+        <p>決定ログや文書を手元で書き，自分のGoogle Driveと同期します．チームで共有するDriveのフォルダも，指定すれば同期できます．</p>
+      </article>
+      <article>
+        <p>02 / BROWSER</p>
+        <h3>ブラウザ版</h3>
+        <p>チーム専用のアドレスで，招待された人がGoogleでログインし，文書を検索して読み，印刷できます．ブラウザ版は読むだけで，文書は書き換えません．</p>
+      </article>
+      <article>
+        <p>03 / AI</p>
+        <h3>AIからつなぐ（MCP）</h3>
+        <p>MCPに対応したAIサービスから，許可された人がチームの文書を検索して読めます．書き込みを許された人は，日報やメモも書けます．文書の削除はできません．</p>
+      </article>
+    </div>
+
+    <h2>Google Driveとのつながり</h2>
+    <p>Karteは，利用者のGoogleアカウントでログインし，Google Driveの文書を読み書きします．求める権限と，その使い道は次の通りです．</p>
+    <table class="legal-table">
+      <thead>
+        <tr><th scope="col">Googleの権限</th><th scope="col">使い道</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>openid</code>，<code>email</code></th><td>ログインしたアカウントを見分け，メールアドレスを確かめます．ブラウザ版とAIからの接続では，招待された人かどうかの判定にも使います．</td></tr>
+        <tr><th scope="row"><code>profile</code></th><td>ブラウザ版とAIからの接続のログインで，Googleの標準の要求に含まれます．Karteが保存して使うのはメールアドレスだけで，名前や写真は使いません．</td></tr>
+        <tr><th scope="row"><code>drive.appdata</code></th><td>Karte Desktopの決定ログと設定を，Drive内の見えない専用の領域に保存して，端末のあいだで同期します．</td></tr>
+        <tr><th scope="row"><code>drive</code></th><td>チームが選んだDriveのフォルダにある文書を読み，同期し，書き込みが許された場合はそのフォルダへ保存します．フォルダはKarte以外で作られたファイルも含むため，Driveのファイル全体の権限を求めています．Karteは，指定されたフォルダの中だけを処理します．</td></tr>
+      </tbody>
+    </table>
+    <p>Googleから得た情報は，Karteの機能を提供するためだけに使います．広告に使うことも，売ることも，AIの学習に使うこともありません．詳しくは<a href="/karte/privacy/">プライバシーポリシー</a>をご覧ください．</p>
+    <p>Karteへの許可は，いつでも取り消せます．Googleアカウントの<a href={karte.googlePermissions} target="_blank" rel="noreferrer">第三者のアクセス権</a>のページで，Karteを選んで削除してください．</p>
+
+    <h2>提供状況と料金</h2>
+    <p>現在は招待制のクローズドβで，利用料はかかりません．予告なく内容を変えたり，止めたりすることがあります．将来は有料のプランを予定しています．始めるときは，事前にお知らせします．</p>
+
+    <h2>提供者</h2>
+    <p>{organization.name}（代表 {organization.representative}）</p>
+    <p>Karteへのお問い合わせ，削除のご依頼は，<a href={karte.emailHref}>{karte.email}</a> へお寄せください．</p>
+
+    <h2>関連ページ</h2>
+    <ul>
+      <li><a href="/karte/privacy/">Karteのプライバシーポリシー</a></li>
+      <li><a href="/karte/terms/">Karteの利用規約</a></li>
+    </ul>
+  </div>
+</BaseLayout>
