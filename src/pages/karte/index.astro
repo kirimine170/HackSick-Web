@@ -18,7 +18,7 @@ import { karte, organization } from "../../data/site";
       <article>
         <p>01 / MAC APP</p>
         <h3>Macのアプリ（Karte Desktop）</h3>
-        <p>決定ログや文書を手元で書き，自分のGoogle Driveと同期します．チームで共有するDriveのフォルダも，指定すれば同期できます．</p>
+        <p>決定ログや文書を手元で書き，自分のGoogle Driveと同期します．チームで共有するDriveのフォルダも，指定すれば同期できます．この同期では，Markdown文書のほか，CSVや画像などのファイルも扱います．</p>
       </article>
       <article>
         <p>02 / BROWSER</p>
@@ -42,7 +42,7 @@ import { karte, organization } from "../../data/site";
         <tr><th scope="row"><code>openid</code>，<code>email</code></th><td>ログインしたアカウントを見分け，メールアドレスを確かめます．ブラウザ版とAIからの接続では，招待された人かどうかの判定にも使います．</td></tr>
         <tr><th scope="row"><code>profile</code></th><td>ブラウザ版とAIからの接続のログインで，Googleの標準の要求に含まれます．Karteが保存して使うのはメールアドレスだけで，名前や写真は使いません．</td></tr>
         <tr><th scope="row"><code>drive.appdata</code></th><td>Karte Desktopの決定ログと設定を，Drive内の見えない専用の領域に保存して，端末のあいだで同期します．</td></tr>
-        <tr><th scope="row"><code>drive</code></th><td>チームが選んだDriveのフォルダにある文書を読み，同期し，書き込みが許された場合はそのフォルダへ保存します．フォルダはKarte以外で作られたファイルも含むため，Driveのファイル全体の権限を求めています．Karteは，指定されたフォルダの中だけを処理します．</td></tr>
+        <tr><th scope="row"><code>drive</code></th><td>チームが選んだDriveのフォルダにあるファイルを読み，同期し，書き込みが許された場合はそのフォルダへ保存します．ブラウザ版とAIからの接続が検索に取り込むのは，そのフォルダにあるMarkdown文書です．Karte Desktopの共有フォルダ同期は，同じフォルダにあるCSVや画像などのファイルも扱います．そのため，Driveのファイル全体の権限を求めています．Karteは，指定されたフォルダの中だけを処理します．</td></tr>
       </tbody>
     </table>
     <p>Googleから得た情報は，Karteの機能を提供するためだけに使います．広告に使うことも，売ることも，AIの学習に使うこともありません．詳しくは<a href="/karte/privacy/">プライバシーポリシー</a>をご覧ください．</p>
