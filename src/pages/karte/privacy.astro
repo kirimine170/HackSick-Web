@@ -33,13 +33,17 @@ import { karte, organization } from "../../data/site";
         <tr><th scope="row"><code>openid</code>，<code>email</code></th><td>すべてのログイン．アカウントを見分け，メールアドレスを確かめます．</td></tr>
         <tr><th scope="row"><code>profile</code></th><td>ブラウザ版とAIからの接続のログイン．メールアドレス以外は使いません．</td></tr>
         <tr><th scope="row"><code>https://www.googleapis.com/auth/drive.appdata</code></th><td>Karte Desktop．そのアプリ専用の，Driveの見えない領域（アプリケーションデータ）に，決定ログと設定を保存して同期します．</td></tr>
-        <tr><th scope="row"><code>https://www.googleapis.com/auth/drive</code></th><td>Karte Desktopの共有フォルダの同期，およびブラウザ版とAIからの接続が使う，チームのDriveのフォルダの読み取りと書き込み．チームが指定したフォルダの中の文書だけを処理します．</td></tr>
+        <tr><th scope="row"><code>https://www.googleapis.com/auth/drive</code></th><td>Karte Desktopの共有フォルダの同期（Markdown文書のほか，CSVや画像なども対象），およびブラウザ版とAIからの接続が使う，チームのDriveのフォルダの読み取りと書き込み．チームが指定したフォルダの中だけを処理します．</td></tr>
       </tbody>
     </table>
     <p>共有フォルダの同期をしないかぎり，Karte Desktopは <code>drive</code> の権限を求めません．</p>
 
     <h3>Google Driveの文書</h3>
-    <p>チームが指定したDriveのフォルダにあるMarkdown文書の本文と，題名，公開範囲，タグ，更新日時などの情報を扱います．Karte Desktopが指定されたフォルダから同期するときは，Googleドキュメントなどの形式のファイルを対象から外します．</p>
+    <p>Driveのフォルダにあるファイルの扱いは，どの機能で同期するかによって変わります．</p>
+    <ul>
+      <li><strong>ブラウザ版とAIからの接続</strong>：チームが指定したDriveのフォルダにある，名前が <code>.md</code> で終わるMarkdown文書だけを取り込み，検索と閲覧ができるようにします．扱うのは，文書の本文と，題名，公開範囲，タグ，更新日時などの情報です．それ以外の形式のファイルは，検索に取り込みません．</li>
+      <li><strong>Karte Desktopの共有フォルダ同期</strong>：利用者が指定したDriveのフォルダと端末のあいだで，ファイルを同期します．Markdown文書だけでなく，CSVや画像など，ほかの形式のファイルも同期します．Googleドキュメント，スプレッドシート，スライドなど，Googleのアプリで作る形式のファイルと，同期用の管理ファイル（<code>.mdsys</code> など）は，対象から外します．同期したファイルは，端末の中に保存し，HackSickのサーバーには送りません．1つのファイルの上限は128 MiBです．</li>
+    </ul>
 
     <h3>チーム専用の環境に保存する情報</h3>
     <p>ブラウザ版とAIからの接続では，HackSickが管理するCloudflareのチーム専用の環境（WorkersとD1データベース）に，次の情報を保存します．</p>
@@ -102,9 +106,10 @@ import { karte, organization } from "../../data/site";
 
     <h2>保管，期間，削除</h2>
     <ul>
-      <li><strong>Driveの原本</strong>：利用者とチームのGoogle Driveにあります．HackSickは，原本を保管しません．消すときは，Driveで消してください．</li>
+      <li><strong>Driveの原本</strong>：利用者またはチーム管理者が，Google Driveで削除します．HackSickは，原本を保管しません．</li>
       <li><strong>文書の写し</strong>：Driveで文書を消すか，同期の対象のフォルダの外へ移すと，次の同期で写しも消えます．</li>
-      <li><strong>変更の履歴</strong>：同期では消えません．文書ごとに新しい50版まで残り，それより古い版は，新しい版が増えるたびに消えます．削除をご依頼いただくと，運営が履歴の該当する行も消します．</li>
+      <li><strong>変更の履歴</strong>：同期では消えません．文書ごとに新しい50版まで残り，それより古い版は，新しい版が増えるたびに消えます．削除をご依頼いただくと，運営者がCloudflare上の変更履歴の該当する行を削除します．</li>
+      <li><strong>削除のご依頼への対応</strong>：Driveの原本は，利用者またはチーム管理者がGoogle Driveで削除します．運営者は，削除のご依頼に応じて，Cloudflare上の写しと変更履歴を削除します．</li>
       <li><strong>許可の記録</strong>：AIサービスの接続の有効期限は，アクセス用が1時間，更新用が30日です．利用者をチームから外すときは，運営がその人の許可の記録を消します．</li>
       <li><strong>利用の記録</strong>：不具合や不正の調査のために，必要な期間保管します．この記録には，文書の本文と，検索した言葉は含まれません．</li>
       <li><strong>Karte Desktopの端末内の情報</strong>：アプリでログアウトすると，端末に保存したログイン用のトークンを消します．同期した文書は端末に残ります．同期先を一覧から外しても，端末のファイルは残ります．</li>
