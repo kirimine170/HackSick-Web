@@ -3930,8 +3930,8 @@ a {
 .lt-apply-frame {
   display: block;
   width: min(100%, 46rem);
-  height: min(140rem, 240vh);
-  min-height: 72rem;
+  height: min(118rem, 220vh);
+  min-height: 68rem;
   margin-top: 1.75rem;
   border: 1px solid var(--line);
   background: var(--white);
@@ -3942,6 +3942,7 @@ a {
   text-decoration-line: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.22em;
+  white-space: nowrap;
 }
 
 .lt-apply-fallback a:is(:hover, :focus-visible) {
@@ -3960,7 +3961,7 @@ a {
   }
 
   .lt-apply-frame {
-    min-height: 64rem;
-    height: 180vh;
+    min-height: 148rem;
+    height: 148rem;
   }
 }
