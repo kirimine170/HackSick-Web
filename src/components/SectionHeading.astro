@@ -3,17 +3,18 @@ interface Props {
   index?: string;
   eyebrow: string;
   title: string;
+  titleLines?: string[];
   description?: string;
   dark?: boolean;
 }
 
-const { index, eyebrow, title, description, dark = false } = Astro.props;
+const { index, eyebrow, title, titleLines, description, dark = false } = Astro.props;
 ---
 
 <header class:list={["section-heading", { "section-heading-dark": dark }]}>
   <p class="section-heading-eyebrow">{index && <span>{index}</span>}{eyebrow}</p>
   <div>
-    <h2>{title}</h2>
+    <h2>{titleLines ? titleLines.map((line) => <span class="heading-line">{line}</span>) : title}</h2>
     {description && <p>{description}</p>}
   </div>
 </header>
