@@ -30,6 +30,10 @@ externalLinks:
 
 発表なしの見学や，制作途中のアイデアの共有も歓迎しています．開催予定と申込先は[Events](/events/)で確認できます．最新の募集は[connpassのHackSickグループ](https://hacksick.connpass.com/)でもお知らせしています．
 
+## 研究の発表と募集
+
+LTで研究内容を発表し，実験やアンケートの協力者を募集できます．詳細は[研究の発表と募集](/for-researchers/)をご覧ください．
+
 ## 登壇・会場提供・協賛のご相談
 
 登壇希望，開催場所の提供，共同開催，協賛などは，[HackSickの運営窓口](/contact/?route=organization#inquiry)へご相談ください．

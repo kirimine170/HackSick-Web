@@ -1,0 +1,110 @@
+---
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { contact, links } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const inquiryHref = "/contact/?route=organization&category=research#inquiry";
+const [emailLocal, emailDomain] = contact.email.split("@");
+---
+
+<BaseLayout
+  title="LTで研究を話して，協力者を集める｜HackSick"
+  description="HackSick LTで研究内容を発表し，実験やアンケートの協力者を募集できます．研究目的であれば費用はかかりません．"
+>
+  <PageHero
+    index="09"
+    eyebrow="FOR RESEARCHERS"
+    title="LTで研究を話して，協力者を集める"
+    titleLines={["LTで研究を話して，", "協力者を集める"]}
+    lead="HackSick LTで研究内容を発表し，その場で実験やアンケートの協力者を募集できます．研究目的であれば，費用はかかりません．"
+  />
+
+  <div class="research-hero-actions section-shell">
+    <a class="button button-dark" href={inquiryHref}>相談する <span aria-hidden="true">→</span></a>
+    <a class="button" href="/projects/hacksick-lt/">HackSick LTを見る <span aria-hidden="true">→</span></a>
+  </div>
+
+  <section class="section-shell research-section" aria-labelledby="research-fit-title">
+    <SectionHeading eyebrow="FIT" title="向いている募集" />
+    <div class="research-fit">
+      <article>
+        <p>01 / WHO</p>
+        <h3 id="research-fit-title">対象</h3>
+        <p>学部生，大学院生．</p>
+        <p>大学・研究機関の研究者．</p>
+      </article>
+      <article>
+        <p>02 / STUDY</p>
+        <h3>内容</h3>
+        <p>開発者・技術者向け．</p>
+        <p>実験，評価，アンケート．</p>
+        <p>試作の検証．</p>
+        <p>HCI，UX，AI/LLM，ロボティクス，IoT，ソフトウェア工学など．</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-shell research-section" aria-labelledby="research-offer-title">
+    <SectionHeading eyebrow="WHAT YOU CAN DO" title="できること" />
+    <ul class="research-plain" id="research-offer-title">
+      <li>HackSick LTで，研究内容を発表する．</li>
+      <li>QRコードから，体験やアンケートに案内する．</li>
+      <li>コミュニティ内で，募集を告知する．</li>
+    </ul>
+  </section>
+
+  <section class="section-shell research-section" aria-labelledby="research-ask-title">
+    <SectionHeading eyebrow="CREDIT" title="お願いしていること" />
+    <ul class="research-plain" id="research-ask-title">
+      <li>HackSick LTに登壇し，研究内容を発表する．</li>
+      <li>論文，発表資料，Webサイトなどの研究協力・謝辞欄に，HackSickの名前，<a href="https://hacksick.com">https://hacksick.com</a>，ロゴを載せる．ロゴは<a href="/images/hacksick-wordmark.webp">ワードマーク</a>と<a href="/images/hacksick-icon.webp">アイコン</a>を使えます．</li>
+    </ul>
+  </section>
+
+  <section class="section-shell research-section" aria-labelledby="research-venue-title">
+    <SectionHeading eyebrow="ON SITE" title="会場での実験と，別日の実験" titleLines={["会場での実験と，", "別日の実験"]} />
+    <ul class="research-plain" id="research-venue-title">
+      <li>会場で実験や体験をする場合は，スペースと機材の都合があるので，事前に連絡してください．</li>
+      <li>会場で募集し，別の日や場所で実験する場合は，連絡先の交換と日程調整を当事者どうしで行ってください．HackSick運営は個人情報の仲介をしません．</li>
+    </ul>
+  </section>
+
+  <section class="editorial-section section-shell research-section" aria-labelledby="research-rules-title">
+    <SectionHeading eyebrow="RULES" title="条件" />
+    <ul class="research-plain research-plain-offset" id="research-rules-title">
+      <li>学生・研究者本人による，研究目的の募集であること．営業，採用，勧誘は受け付けません．</li>
+      <li>募集時に，所要時間，謝礼の有無，必要な場合の倫理審査通過を書くこと．謝礼がある場合は，応募者側から直接渡してください．</li>
+    </ul>
+  </section>
+
+  <section class="contact-page section-shell research-contact" id="apply" aria-labelledby="research-apply-title">
+    <div>
+      <p class="eyebrow"><span>APPLY</span>CONTACT</p>
+      <h2 id="research-apply-title">相談する</h2>
+    </div>
+    <div>
+      <p class="research-contact-lead">相談内容を書いてください．</p>
+      <div class="contact-routes">
+        <a href={inquiryHref}>
+          <span>HACKSICK / FORM</span>
+          <strong>お問い合わせフォーム</strong>
+          <small>相談先は「HackSickへの相談」，種類は「研究連携」</small>
+          <i aria-hidden="true">→</i>
+        </a>
+        <a class="contact-route-email" href={contact.emailHref}>
+          <span>HACKSICK / EMAIL</span>
+          <strong><bdi class="email-part">{emailLocal}@</bdi><wbr /><bdi class="email-part">{emailDomain}</bdi></strong>
+          <small>研究連携，登壇，共同企画などの相談</small>
+          <i aria-hidden="true">→</i>
+        </a>
+        <a href={links.connpass} target="_blank" rel="noreferrer">
+          <span>EVENT INFORMATION / REGISTRATION</span>
+          <strong>connpass</strong>
+          <small>HackSick LTの開催情報</small>
+          <i aria-hidden="true">↗</i>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

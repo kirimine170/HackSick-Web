@@ -11,6 +11,7 @@ const [emailLocal, emailDomain] = contact.email.split("@");
   <PageHero index="08" eyebrow="CONTACT" title="ご相談に合わせた窓口へ．" lead="HackSick全体へのご相談と，クリエイターへの仕事依頼を，それぞれの担当窓口で受け付けています．" />
   <section class="section-shell contact-choices" aria-labelledby="contact-choices-title">
     <h2 id="contact-choices-title">どのようなご相談ですか？</h2>
+    <p>LTで研究を話して協力者を集める場合は，<a class="text-link" href="/for-researchers/">研究の発表と募集</a>をご覧ください．</p>
     <div class="organization-branches">
       {Object.entries(inquiryRoutes).map(([id,route]) => <article class="organization-branch"><p class="eyebrow">{id === "organization" ? "HACKSICK" : "HSAP / CREATOR INQUIRY"}</p><h3>{route.label}</h3><p>{route.description}</p><p class="contact-address">{route.email}</p><a class="button button-dark" href={`/contact/?route=${id}#inquiry`}>この窓口へ相談する →</a><a class="contact-email-link" href={`mailto:${route.email}`}>メールで相談する ↗</a></article>)}
     </div>

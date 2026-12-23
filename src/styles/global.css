@@ -2272,7 +2272,7 @@ a {
   border-right: 0;
 }
 
-.statement-grid span {
+.statement-grid article > span {
   color: var(--pink);
   font-size: 0.62rem;
   font-weight: 750;
@@ -3906,4 +3906,109 @@ a {
 .prose .legal-table th {
   width: 34%;
   font-weight: 700;
+}
+
+.research-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.research-section {
+  padding-top: clamp(4rem, 8vw, 8rem);
+}
+
+.research-fit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.research-fit article {
+  min-width: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--paper);
+}
+
+.research-fit article > p:first-child {
+  margin: 0;
+  color: var(--pink);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.research-fit h3 {
+  margin: 1.5rem 0 0.8rem;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+.research-fit h3 + p,
+.research-fit p + p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.research-fit p + p {
+  margin-top: 0.45rem;
+}
+
+.research-plain {
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.research-plain-offset {
+  margin-left: 28%;
+}
+
+.research-plain li {
+  margin: 0;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.research-plain a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.research-contact {
+  padding-top: clamp(4rem, 8vw, 8rem);
+}
+
+.research-contact-lead {
+  margin: 0 0 2rem;
+  max-width: 38rem;
+}
+
+.join-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 1.6rem;
+  align-items: center;
+}
+
+@media (max-width: 980px) {
+  .research-plain-offset {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .research-fit {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
