@@ -3920,8 +3920,7 @@ a {
   padding-top: clamp(4rem, 8vw, 8rem);
 }
 
-.research-fit,
-.research-fee {
+.research-fit {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
@@ -3930,15 +3929,13 @@ a {
   border: 1px solid var(--ink);
 }
 
-.research-fit article,
-.research-fee article {
+.research-fit article {
   min-width: 0;
   padding: clamp(1.5rem, 4vw, 3rem);
   background: var(--paper);
 }
 
-.research-fit article > p:first-child,
-.research-fee article > p:first-child {
+.research-fit article > p:first-child {
   margin: 0;
   color: var(--pink);
   font-size: 0.65rem;
@@ -3946,71 +3943,46 @@ a {
   letter-spacing: 0.13em;
 }
 
-.research-fit h3,
-.research-fee h3 {
+.research-fit h3 {
   margin: 1.5rem 0 0.8rem;
   font-size: clamp(1.35rem, 2.4vw, 2rem);
   letter-spacing: -0.03em;
   line-height: 1.35;
 }
 
-.research-fit ul {
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.research-fit li + li,
-.research-fee h3 + p {
-  margin-top: 0.6rem;
-}
-
-.research-fee h3 + p,
-.research-rules p {
+.research-fit h3 + p,
+.research-fit p + p {
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.9;
 }
 
-.research-offer .section-heading {
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+.research-fit p + p {
+  margin-top: 0.45rem;
 }
 
-.research-offer .statement-grid article {
-  min-height: 16rem;
-}
-
-.research-offer .statement-grid h3 {
-  margin-top: 2.4rem;
-  line-height: 1.3;
-}
-
-.research-rules {
-  margin: clamp(2rem, 4vw, 3.5rem) 0 0 28%;
+.research-plain {
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--ink);
 }
 
-.research-rules li {
-  display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1.6rem 0;
+.research-plain-offset {
+  margin-left: 28%;
+}
+
+.research-plain li {
+  margin: 0;
+  padding: 1.25rem 0;
   border-bottom: 1px solid var(--ink);
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
-.research-rules span {
-  color: var(--pink);
-  font-size: 0.62rem;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-}
-
-.research-rules h3 {
-  margin: 0 0 0.7rem;
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
-  letter-spacing: -0.03em;
-  line-height: 1.45;
+.research-plain a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .research-contact {
@@ -4022,10 +3994,6 @@ a {
   max-width: 38rem;
 }
 
-.research-contact .contact-note {
-  margin-top: 1.25rem;
-}
-
 .join-page-actions {
   display: flex;
   flex-wrap: wrap;
@@ -4034,14 +4002,13 @@ a {
 }
 
 @media (max-width: 980px) {
-  .research-rules {
+  .research-plain-offset {
     margin-left: 0;
   }
 }
 
 @media (max-width: 800px) {
-  .research-fit,
-  .research-fee {
+  .research-fit {
     grid-template-columns: minmax(0, 1fr);
   }
 }
