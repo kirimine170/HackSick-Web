@@ -36,7 +36,7 @@ LTで研究内容を発表し，実験やアンケートの協力者を募集で
 
 ## 登壇・会場提供・協賛のご相談
 
-登壇希望，開催場所の提供，共同開催，協賛などは，[HackSickの運営窓口](/contact/?route=organization#inquiry)へご相談ください．
+LTへの登壇は，[LT登壇申込フォーム](/lt-apply/)から申し込めます．開催場所の提供，共同開催，協賛などは，[HackSickの運営窓口](/contact/?route=organization#inquiry)へご相談ください．
 
 ## HackSickの中での役割
 
