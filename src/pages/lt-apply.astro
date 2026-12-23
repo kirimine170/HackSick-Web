@@ -1,0 +1,38 @@
+---
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { links } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfY8HdJ9oFV9YHMnxiSufHftKuVKu_OISld7Q3lK5rxbhH41Q/viewform";
+const formEmbedUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfY8HdJ9oFV9YHMnxiSufHftKuVKu_OISld7Q3lK5rxbhH41Q/viewform?embedded=true";
+---
+
+<BaseLayout title="LT登壇申込｜HackSick" description="HackSick LT会の発表テーマと希望する持ち時間を，登壇申込フォームから送れます．">
+  <PageHero
+    index="LT"
+    eyebrow="HACKSICK LT"
+    title="LT登壇申込"
+    lead="HackSick LT会で話すテーマと，希望する持ち時間をフォームから送れます．"
+  />
+
+  <div class="lt-apply-actions section-shell">
+    <a class="button button-dark" href={formUrl} target="_blank" rel="noreferrer">別タブでフォームを開く <span aria-hidden="true">↗</span></a>
+    <a class="button" href="/projects/hacksick-lt/">HackSick LTを見る <span aria-hidden="true">→</span></a>
+    <a class="text-link" href={links.connpass} target="_blank" rel="noreferrer">connpass <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <section class="section-shell lt-apply-form" aria-label="申込フォーム">
+    <SectionHeading eyebrow="FORM" title="申込フォーム" />
+    <p class="lt-apply-lead">参加希望の開催回，発表テーマ，概要，希望する持ち時間を記入してください．</p>
+    <iframe
+      class="lt-apply-frame"
+      src={formEmbedUrl}
+      title="HackSick LT会 発表テーマ・希望時間 募集フォーム"
+      loading="lazy"
+    >
+      フォームを表示できない場合は，別タブで開いてください．
+    </iframe>
+    <p class="lt-apply-fallback">フォームが表示されない場合は，<a href={formUrl} target="_blank" rel="noreferrer">別タブでフォームを開く</a>から回答できます．</p>
+  </section>
+</BaseLayout>

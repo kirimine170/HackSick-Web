@@ -3907,3 +3907,61 @@ a {
   width: 34%;
   font-weight: 700;
 }
+
+.lt-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  align-items: center;
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.lt-apply-form {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+.lt-apply-lead,
+.lt-apply-fallback {
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+}
+
+.lt-apply-frame {
+  display: block;
+  width: min(100%, 46rem);
+  height: min(118rem, 220vh);
+  min-height: 68rem;
+  margin-top: 1.75rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.lt-apply-fallback a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.22em;
+  white-space: nowrap;
+}
+
+.lt-apply-fallback a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration-thickness: 0.14em;
+}
+
+@media (max-width: 700px) {
+  .lt-apply-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .lt-apply-actions .text-link {
+    align-self: flex-start;
+  }
+
+  .lt-apply-frame {
+    min-height: 148rem;
+    height: 148rem;
+  }
+}
