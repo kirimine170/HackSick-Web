@@ -1,0 +1,18 @@
+---
+interface Props {
+  current: "home" | "privacy" | "terms";
+}
+
+const { current } = Astro.props;
+const pages = [
+  { id: "home", href: "/karte/", label: "Karteの紹介" },
+  { id: "privacy", href: "/karte/privacy/", label: "プライバシーポリシー" },
+  { id: "terms", href: "/karte/terms/", label: "利用規約" },
+] as const;
+---
+
+<nav class="karte-pages" aria-label="Karteの案内">
+  {pages.map((page) => (
+    <a href={page.href} aria-current={page.id === current ? "page" : undefined}>{page.label}</a>
+  ))}
+</nav>

@@ -7,23 +7,28 @@ export const site = {
   locale: "ja_JP",
 } as const;
 
-export const navigation = [
-  { label: "About", href: "/about/" },
-  { label: "News", href: "/news/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "Works", href: "/works/" },
-  { label: "Events", href: "/events/" },
-  { label: "Creators", href: "/creators/" },
-  { label: "Join", href: "/join/" },
-] as const;
+export const defaultImage = "/og.png";
+export const previewBuild = import.meta.env.CF_PAGES_BRANCH === "preview";
 
 export const links = {
+  shop: "https://shop.hacksick.com/",
   connpass: "https://hacksick.connpass.com/",
   note: "https://note.com/hacksick",
   noteAbout: "https://note.com/hacksick/n/nfe71d58d2512",
   x: "https://x.com/HackSick_8949",
   github: "https://github.com/kirimine170/HackSick-Web",
 } as const;
+
+export const navigation = [
+  { label: "About", href: "/about/" },
+  { label: "News", href: "/news/" },
+  { label: "Projects", href: "/projects/" },
+  { label: "Works", href: "/works/" },
+  { label: "Shop", href: links.shop },
+  { label: "Events", href: "/events/" },
+  { label: "Creators", href: "/creators/" },
+  { label: "Join", href: "/join/" },
+] as const;
 
 export const getXHandle = (url?: string) => {
   if (!url) return undefined;
@@ -38,6 +43,15 @@ const contactEmail = "shizuku.kirimine@hacksick.com";
 export const contact = {
   email: contactEmail,
   emailHref: `mailto:${contactEmail}`,
+} as const;
+
+export const karte = {
+  name: "Karte",
+  email: "info@hacksick.com",
+  emailHref: "mailto:info@hacksick.com",
+  effectiveDate: "2026年12月9日",
+  googleUserDataPolicy: "https://developers.google.com/terms/api-services-user-data-policy",
+  googlePermissions: "https://myaccount.google.com/permissions",
 } as const;
 
 export const organization = {

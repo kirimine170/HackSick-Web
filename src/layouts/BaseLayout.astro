@@ -1,7 +1,8 @@
 ---
+import SocialMeta from "../components/SocialMeta.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { site, links, getXHandle } from "../data/site";
+import { site, defaultImage, previewBuild } from "../data/site";
 import "@fontsource-variable/noto-sans-jp";
 import "@fontsource/zen-kaku-gothic-new/japanese-500.css";
 import "@fontsource/zen-kaku-gothic-new/japanese-700.css";
@@ -22,9 +23,9 @@ interface Props {
 }
 
 const {
-  title = site.title,
-  description = site.description,
-  image = "/og.png",
+  title,
+  description,
+  image = defaultImage,
   imageWidth = 1200,
   imageHeight = 630,
   imageAlt = "HackSick公式サイト",
@@ -34,12 +35,6 @@ const {
   ogType = "website",
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const previewBuild = import.meta.env.CF_PAGES_BRANCH === "preview";
-const imageOrigin = previewBuild
-  ? import.meta.env.CF_PAGES_URL || "https://preview.hacksick-web.pages.dev"
-  : Astro.site;
-const imageUrl = new URL(image, imageOrigin);
 const imageExtension = image.split("?")[0]?.split(".").pop()?.toLowerCase();
 const imageType = imageExtension === "jpg" || imageExtension === "jpeg"
   ? "image/jpeg"
@@ -55,29 +50,16 @@ const imageType = imageExtension === "jpg" || imageExtension === "jpeg"
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content={description} />
     {(noindex || previewBuild) && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={site.locale} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={imageUrl} />
+    <SocialMeta {title} {description} {image} {ogType} />
     <meta property="og:image:type" content={imageType} />
     <meta property="og:image:width" content={String(imageWidth)} />
     <meta property="og:image:height" content={String(imageHeight)} />
     <meta property="og:image:alt" content={imageAlt} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content={getXHandle(links.x)} />
     {twitterCreator && <meta name="twitter:creator" content={twitterCreator} />}
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -87,7 +69,6 @@ const imageType = imageExtension === "jpg" || imageExtension === "jpeg"
       logo: new URL("/favicon.png", Astro.site).href,
     })}></script>
     {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>}
-    <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>

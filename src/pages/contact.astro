@@ -11,10 +11,11 @@ const [emailLocal, emailDomain] = contact.email.split("@");
   <PageHero index="08" eyebrow="CONTACT" title="ご相談に合わせた窓口へ．" lead="HackSick全体へのご相談と，クリエイターへの仕事依頼を，それぞれの担当窓口で受け付けています．" />
   <section class="section-shell contact-choices" aria-labelledby="contact-choices-title">
     <h2 id="contact-choices-title">どのようなご相談ですか？</h2>
+    <p>学生・研究者の方による，LTでの研究発表と被験者募集のモニター相談は，<a class="text-link" href="/for-researchers/">研究LTと被験者募集</a>をご覧ください．研究連携の窓口はHackSickへの相談です．</p>
     <div class="organization-branches">
       {Object.entries(inquiryRoutes).map(([id,route]) => <article class="organization-branch"><p class="eyebrow">{id === "organization" ? "HACKSICK" : "HSAP / CREATOR INQUIRY"}</p><h3>{route.label}</h3><p>{route.description}</p><p class="contact-address">{route.email}</p><a class="button button-dark" href={`/contact/?route=${id}#inquiry`}>この窓口へ相談する →</a><a class="contact-email-link" href={`mailto:${route.email}`}>メールで相談する ↗</a></article>)}
     </div>
-    <p>HSAP（HackSick Artifacts Project）は，HackSickが運営する創作支援プロジェクトです．<a class="text-link" href="/about/#organization">活動と役割を見る →</a></p>
+    <p>HSAP（HackSick Artifacts Project）は，HackSickが運営する創作支援プロジェクトです．<a class="text-link" href="/projects/hsap/">支援内容と参加クリエイターを見る →</a></p>
   </section>
   <InquiryForm />
   <section class="contact-page section-shell" id="contact">

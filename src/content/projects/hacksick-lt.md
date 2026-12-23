@@ -16,6 +16,7 @@ events:
   - hacksick-lt-08
   - hacksick-lt-09
   - hacksick-lt-10
+  - hacksick-lt-11
 works: []
 creators: [kirimine-shizuku]
 externalLinks:
@@ -28,6 +29,10 @@ externalLinks:
 ## 初めて参加する方へ
 
 発表なしの見学や，制作途中のアイデアの共有も歓迎しています．開催予定と申込先は[Events](/events/)で確認できます．最新の募集は[connpassのHackSickグループ](https://hacksick.connpass.com/)でもお知らせしています．
+
+## 研究発表と被験者募集
+
+学生・研究者の方が，LTで研究内容を発表し，被験者・検証協力者を募集するプランのモニター募集を行っています．詳細は[研究LTと被験者募集](/for-researchers/)をご覧ください．
 
 ## 登壇・会場提供・協賛のご相談
 

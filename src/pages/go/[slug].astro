@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import SocialMeta from "../../components/SocialMeta.astro";
+import { eventMeta, eventsMeta } from "../../data/event-meta";
+import { shortLinks, withUtm } from "../../data/short-links";
+import { site } from "../../data/site";
+
+export const getStaticPaths = (async () => {
+  const events = await getCollection("events");
+
+  return shortLinks.map((link) => {
+    const destination = withUtm(link);
+    const url = new URL(destination, site.url);
+    const params = { slug: link.slug };
+    if (url.origin !== site.url) return { params, props: { destination } };
+
+    const path = url.pathname.replace(/\/$/, "");
+    const event = events.find(({ id }) => path === `/events/${id}`);
+    const metadata = path === "/events" ? eventsMeta : event && eventMeta(event);
+
+    return { params, props: { destination, metadata } };
+  });
+}) satisfies GetStaticPaths;
+
+const { destination, metadata } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <SocialMeta {...metadata} />
+  </head>
+  <body>
+    <main>
+      <p>まもなくリンク先へ移動します．</p>
+      <p><a id="destination" href={destination}>リンク先を開く</a></p>
+    </main>
+    <script>
+      const link = document.querySelector<HTMLAnchorElement>("#destination");
+      if (link) {
+        let observer: PerformanceObserver | undefined;
+        const navigate = () => {
+          window.clearTimeout(timeout);
+          observer?.disconnect();
+          window.location.replace(link.href);
+        };
+        const timeout = window.setTimeout(navigate, 1500);
+
+        if (window.PerformanceObserver?.supportedEntryTypes?.includes("resource")) {
+          observer = new PerformanceObserver((entries) => {
+            const sent = entries.getEntries().some(({ name }) => {
+              const url = new URL(name);
+              return (url.origin === location.origin || url.origin === "https://cloudflareinsights.com")
+                && /^\/cdn-cgi\/rum\/?$/.test(url.pathname);
+            });
+            if (sent) navigate();
+          });
+          observer.observe({ type: "resource", buffered: true });
+        }
+      }
+    </script>
+  </body>
+</html>
